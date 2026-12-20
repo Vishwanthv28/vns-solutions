@@ -4,6 +4,7 @@ export const brand = {
   email: "vnsolutions28@gmail.com",
   whatsapp: "", // Example: 919876543210. Leave blank to hide the button.
   location: "Based in India · Working with businesses across industries",
+  instagramUrl: "https://www.instagram.com/vnssolutions.in/",
   calendarUrl: "", // Paste a Calendly/Google Calendar booking link when ready.
 };
 
@@ -20,7 +21,7 @@ export const work = [
 ];
 
 export const faqs = [
-  ["What happens before work starts?", "You receive a written scope, deliverables, timeline and price. Work begins only after both sides agree."],
+  ["What happens before work starts?", "We start with a discovery call, then agree on the scope, deliverables and next steps before work begins."],
   ["Will I own the website?", "Yes. The domain, hosting and source code should be set up in your name, so you are never locked in."],
   ["Can you improve an existing website?", "Yes. VNS Solutions can redesign pages, improve mobile usability, fix conversion paths or add an enquiry assistant."],
   ["How do I know an AI feature is right for me?", "Start with a business task that repeats often, such as answering FAQs or routing leads. We only recommend automation when it has a clear job."],

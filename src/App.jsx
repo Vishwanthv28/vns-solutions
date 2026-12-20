@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { brand, faqs, services, work } from "./siteData";
 import AIConsultant from "./components/AIConsultant/AIConsultant";
+import OurWork from "./components/OurWork";
+import { HeroStudioVisual, InstagramLink, StudioInvitation, StudioManifesto, StudioServices, StudioWork, useStudioMotion } from "./components/StudioMotion";
 import "./cursor-performance.css";
 
 function ThemeButton({ theme, onClick }) {
@@ -24,6 +26,7 @@ function ThemeButton({ theme, onClick }) {
 }
 
 export default function App() {
+  useStudioMotion();
   const [theme, setTheme] = useState(
     () =>
       localStorage.getItem("vns-theme") ||
@@ -67,7 +70,7 @@ export default function App() {
     );
 
     const sections = document.querySelectorAll(
-      ".section-heading, .service-card, .work-card, .process-step, .founder-signature"
+      ".section-heading, .service-card, .work-card, .industry-card, .solve-grid article, .process-step, .founder-signature, .contact-copy, .contact-form, .next-steps li"
     );
 
     sections.forEach((section) => {
@@ -143,11 +146,12 @@ export default function App() {
             className={`nav-links ${menuOpen ? "open" : ""}`}
             id="primary-navigation"
           >
-            <a href="#work" onClick={() => setMenuOpen(false)}>Capabilities</a>
+            <a href="#our-work" onClick={() => setMenuOpen(false)}>Our Work</a>
             <a href="#process" onClick={() => setMenuOpen(false)}>Process</a>
             <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
             <a href="#industries" onClick={() => setMenuOpen(false)}>Industries</a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+            <InstagramLink url={brand.instagramUrl} />
           </div>
 
           <div className="nav-actions">
@@ -172,7 +176,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" className="vns-studio">
         <span id="top" />
 
         <section className="hero page-width">
@@ -185,7 +189,9 @@ export default function App() {
               <span className="live-dot" /> Digital growth studio · India
             </p>
             <h1>
-              A digital presence that feels <em>like your business.</em>
+              <span className="hero-line"><span>A digital presence</span></span>
+              <span className="hero-line"><span>that feels like</span></span>
+              <span className="hero-line"><span><em>your business.</em></span></span>
             </h1>
             <p className="hero-text">
               Websites that help customers understand what you offer, find your
@@ -221,25 +227,7 @@ export default function App() {
             </a>
           </div>
 
-          <div
-            className="hero-art editorial-hero"
-            aria-label="VNS Solutions brand statement"
-            role="img"
-          >
-            <div className="hero-wordmark" aria-hidden="true">
-              <span>VNS</span><span>VNS</span><span>VNS</span>
-            </div>
-            <div className="hero-stamp">
-              <span className="mini-label">VNS SOLUTIONS</span>
-              <b>Quietly distinct.<br />Built to be useful.</b>
-            </div>
-            <div className="hero-note">
-              <span>01</span>
-              <p>
-                Strategy, design and build—made for the people you want to reach.
-              </p>
-            </div>
-          </div>
+          <HeroStudioVisual />
         </section>
 
         <section
@@ -272,6 +260,8 @@ export default function App() {
           </div>
         </section>
 
+        <StudioManifesto />
+
         <section
           className="section industries-section page-width"
           id="industries"
@@ -295,11 +285,11 @@ export default function App() {
               ["04", "Salons", "Service menus, stylist profiles and friction-free booking paths."],
               ["05", "Real estate", "Project showcases and qualified enquiries without missed follow-up."],
               ["06", "Boutiques", "A distinctive brand presence that moves visitors towards an order or visit."],
-              ["07", "Builders", "Project details, location highlights and quote requests for serious buyers."],
+              ["07", "Builders", "Project details, location highlights and enquiries from serious buyers."],
               ["08", "Hotels", "Stay enquiries, room highlights and a more confident first impression."],
               ["09", "Studios", "Portfolio-led websites for photographers, architects, consultants and creators."],
             ].map(([number, title, text]) => (
-              <article className="industry-card" key={number}>
+              <article className="industry-card" data-tilt-card key={number}>
                 <span>{number}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -319,7 +309,7 @@ export default function App() {
             </p>
           </div>
           <div className="solve-grid">
-            <article>
+            <article data-tilt-card>
               <span>01</span>
               <h3>Hard to find online</h3>
               <p>
@@ -327,7 +317,7 @@ export default function App() {
                 discover your business.
               </p>
             </article>
-            <article>
+            <article data-tilt-card>
               <span>02</span>
               <h3>Looks like everyone else</h3>
               <p>
@@ -335,7 +325,7 @@ export default function App() {
                 credible and ready to choose.
               </p>
             </article>
-            <article>
+            <article data-tilt-card>
               <span>03</span>
               <h3>Enquiries get missed</h3>
               <p>
@@ -343,92 +333,22 @@ export default function App() {
                 important conversations moving.
               </p>
             </article>
-            <article>
+            <article data-tilt-card>
               <span>04</span>
               <h3>No clear next step</h3>
               <p>
                 Every page is built around a useful action: enquire, book, order
-                or request a quote.
+                or get in touch.
               </p>
             </article>
           </div>
         </section>
 
-        <section
-          className="section page-width services-section"
-          id="services"
-        >
-          <div className="services-ambient" aria-hidden="true" />
-          <p className="eyebrow">What we do</p>
-          <div className="section-heading">
-            <h2>Digital work with a <em>human point of view.</em></h2>
-            <p>
-              Each project starts with the customer action that matters to you.
-              Then we build only what supports it.
-            </p>
-          </div>
-          <div className="service-grid">
-            {services.map((service) => (
-              <article className="service-card" key={service.number}>
-                <span className="service-accent" aria-hidden="true" />
-                <div className="service-card-top">
-                  <span className="service-number">{service.number}</span>
-                  <span className="service-arrow" aria-hidden="true">↗</span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-                <div className="tag-row">
-                  {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <StudioServices services={services} />
 
-        <section className="section surface-section" id="work">
-          <div className="page-width">
-            <p className="eyebrow">What we can build</p>
-            <div className="section-heading">
-              <h2>Useful technology, built around real work.</h2>
-              <p>
-                A few project ideas to start the conversation. These illustrate
-                what we can build; they are not client case studies.
-              </p>
-            </div>
-            <div className="work-grid">
-              {work.map((project, index) => (
-                <article
-                  className={`work-card work-${index + 1}`}
-                  key={project.title}
-                >
-                  <a
-                    className="work-visual"
-                    href={project.href}
-                    aria-label={`View ${project.title}`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      width="1348"
-                      height="926"
-                    />
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                  </a>
-                  <p className="work-type">{project.type}</p>
-                  <h3>{project.title}</h3>
-                  <p>{project.text}</p>
-                  <div className="tag-row">
-                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                  <a href={project.href} className="work-link">
-                    View concept project <span>→</span>
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <OurWork />
+
+        <StudioWork work={work} />
 
         <section className="section page-width" id="process">
           <p className="eyebrow">How we work</p>
@@ -439,10 +359,10 @@ export default function App() {
               approve and what comes next.
             </p>
           </div>
-          <div className="process-grid">
+          <div className="process-grid motion-scene">
             {[
               ["01", "Discover", "We discuss your business, your customers and the one result the project should achieve."],
-              ["02", "Plan", "You receive a written scope, a clear quote and a design direction before building starts."],
+              ["02", "Plan", "You receive a written scope, an agreed plan and a design direction before building starts."],
               ["03", "Build", "We create, test and refine the experience across phone, tablet and desktop."],
               ["04", "Launch", "The final website is launched in your name, with a handover and support plan."],
             ].map(([number, title, text]) => (
@@ -495,120 +415,97 @@ export default function App() {
           </div>
         </section>
 
-        <section className="contact-section" id="contact">
+        <StudioInvitation />
+
+        <section className="contact-section motion-scene" id="contact">
           <div className="page-width contact-layout">
-            <div>
+            <div className="contact-copy">
               <p className="eyebrow">
                 <span className="live-dot" /> Open for new projects
               </p>
               <h2>Let’s build something that earns its place in your business.</h2>
               <p>
-                Tell me about your business and what you want to improve.
-                I’ll reply through our company email with questions, practical
-                options and the next step.
+                Leave your contact details and we’ll arrange a discovery call.
+                We’ll discuss your goals and requirements
+                together before suggesting the next step.
               </p>
 
               <div className="next-steps" aria-label="What happens next">
                 <p className="mini-label">WHAT HAPPENS NEXT</p>
                 <ol>
-                  <li><span>01</span>Tell us about your business</li>
-                  <li><span>02</span>Get clear next steps</li>
-                  <li><span>03</span>Build and refine together</li>
+                  <li><span>01</span>Share your contact details</li>
+                  <li><span>02</span>Arrange a discovery call</li>
+                  <li><span>03</span>Discuss your project and next steps</li>
                 </ol>
               </div>
 
               <a className="contact-email" href={`mailto:${brand.email}`}>
                 {brand.email} <span>↗</span>
               </a>
+              {brand.instagramUrl && (
+                <div className="contact-socials">
+                  <a className="contact-instagram" href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit VNS Solutions on Instagram (opens in a new tab)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true" focusable="false">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Instagram · @vnssolutions.in</span><span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
               <p className="small-note">{brand.location}</p>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form className="contact-form" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
+              <div className="contact-form-header">
+                <p className="contact-form-kicker">LET’S TALK</p>
+                <h3 id="contact-form-title">Request a discovery call.</h3>
+                <p>Just your contact details for now. We’ll discuss the project on our call.</p>
+                <p className="required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+              </div>
               <div className="website-field" aria-hidden="true">
-                <label>
-                  Website
-                  <input name="website" tabIndex={-1} autoComplete="off" />
-                </label>
+                <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
 
-              <label>
-                Your name
-                <input
-                  required
-                  name="name"
-                  autoComplete="name"
-                  minLength={2}
-                  maxLength={80}
-                  placeholder="Your name"
-                />
-              </label>
+              <input type="hidden" name="requestType" value="discovery-call" />
+              <fieldset className="contact-fieldset">
+                <legend>Your contact details</legend>
+                <div className="contact-field-grid">
+                  <label htmlFor="contact-name">
+                    <span>Full name <span className="required-marker" aria-hidden="true">*</span></span>
+                    <input id="contact-name" required name="name" autoComplete="name" minLength={2} maxLength={80} placeholder="e.g. Priya Sharma" />
+                  </label>
+                  <label htmlFor="contact-email">
+                    <span>Email address <span className="required-marker" aria-hidden="true">*</span></span>
+                    <input id="contact-email" required type="email" name="email" autoComplete="email" maxLength={160} placeholder="you@business.com" aria-describedby="contact-email-help" />
+                    <small id="contact-email-help">We’ll send your reply here.</small>
+                  </label>
+                  <label htmlFor="contact-phone">
+                    <span>Phone / WhatsApp <span className="required-marker" aria-hidden="true">*</span></span>
+                    <input id="contact-phone" required type="tel" name="phone" inputMode="tel" autoComplete="tel" minLength={7} maxLength={40} placeholder="+91 98765 43210" aria-describedby="contact-phone-help" />
+                    <small id="contact-phone-help">Include your country code.</small>
+                  </label>
+                  <label htmlFor="contact-business">
+                    <span>Business name &amp; type <span className="required-marker" aria-hidden="true">*</span></span>
+                    <input id="contact-business" required name="business" autoComplete="organization" minLength={2} maxLength={120} placeholder="e.g. Bloom Dental Clinic" />
+                  </label>
+                </div>
+              </fieldset>
 
-              <label>
-                Email address
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  maxLength={160}
-                  placeholder="you@business.com"
-                />
-              </label>
-
-              <label>
-                Mobile / WhatsApp number
-                <input
-                  required
-                  type="tel"
-                  name="phone"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  minLength={7}
-                  maxLength={40}
-                  placeholder="+91 98765 43210"
-                />
-              </label>
-
-              <label>
-                Business / project type
-                <input
-                  required
-                  name="business"
-                  autoComplete="organization"
-                  minLength={2}
-                  maxLength={120}
-                  placeholder="Restaurant, clinic, studio…"
-                />
-              </label>
-
-              <label>
-                What should this project achieve?
-                <textarea
-                  required
-                  name="message"
-                  minLength={20}
-                  maxLength={3000}
-                  placeholder="More enquiries, bookings, direct orders, better follow-up…"
-                  rows={4}
-                />
-              </label>
-
-              <p className="form-privacy">
-                Your details are used only to respond to your enquiry.
-              </p>
+              <p className="form-privacy">We’ll use these details to arrange a conversation. We’ll discuss your project on the call.</p>
 
               <button
                 className="button"
                 type="submit"
                 disabled={formState === "sending"}
               >
-                {formState === "sending" ? "Sending…" : "Send enquiry"}{" "}
-                <span>→</span>
+                {formState === "sending" ? "Sending your request…" : "Request a discovery call"}
               </button>
 
               {formState === "sent" && (
                 <p className="form-success" role="status">
-                  Thank you. Your enquiry has been sent to VNS Solutions.
+                  Thank you. Your call request has been sent. We’ll contact you to arrange a suitable time.
                 </p>
               )}
 
@@ -620,7 +517,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer>
+      <footer className="studio-footer">
         <section
           className="page-width founder-signature"
           id="studio"
@@ -659,7 +556,8 @@ export default function App() {
           <div>
             <p className="footer-label">Studio</p>
             <a href="#studio">Meet the founder</a>
-            <a href="#work">Capabilities</a>
+            <a href="#our-work">Our Work</a>
+            <a href="#work">Concepts</a>
             <a href="#process">Process</a>
             <a href="#services">Services</a>
             <a href="#faq">FAQ</a>
@@ -682,10 +580,16 @@ export default function App() {
             >
               {brand.whatsapp ? "WhatsApp us ↗" : "Email us ↗"}
             </a>
+            <InstagramLink url={brand.instagramUrl} />
             <p className="footer-location">
               Based in India · Working with businesses across industries
             </p>
           </div>
+        </div>
+
+        <div className="page-width footer-studio-wordmark motion-scene">
+          <div aria-label="VNS Solutions"><span>VNS</span><em>SOLUTIONS.</em></div>
+          <p>THOUGHTFUL DESIGN. PRACTICAL TECHNOLOGY.</p>
         </div>
 
         <div className="page-width footer-bottom">

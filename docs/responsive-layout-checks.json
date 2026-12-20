@@ -1,0 +1,130 @@
+[
+  {
+    "frameWidth": 360,
+    "cards": [
+      {
+        "footerGap": 0,
+        "number": "01",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "02",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "03",
+        "width": 245
+      }
+    ],
+    "overflows": [],
+    "scrollWidth": 345,
+    "sectionOrder": [
+      "industries",
+      "services",
+      "our-work",
+      "work",
+      "process",
+      "faq",
+      "contact"
+    ],
+    "width": 345
+  },
+  {
+    "frameWidth": 768,
+    "cards": [
+      {
+        "footerGap": 0,
+        "number": "01",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "02",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "03",
+        "width": 245
+      }
+    ],
+    "overflows": [],
+    "scrollWidth": 753,
+    "sectionOrder": [
+      "industries",
+      "services",
+      "our-work",
+      "work",
+      "process",
+      "faq",
+      "contact"
+    ],
+    "width": 753
+  },
+  {
+    "frameWidth": 1024,
+    "cards": [
+      {
+        "footerGap": 0,
+        "number": "01",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "02",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "03",
+        "width": 245
+      }
+    ],
+    "overflows": [],
+    "scrollWidth": 1009,
+    "sectionOrder": [
+      "industries",
+      "services",
+      "our-work",
+      "work",
+      "process",
+      "faq",
+      "contact"
+    ],
+    "width": 1009
+  },
+  {
+    "frameWidth": 1440,
+    "cards": [
+      {
+        "footerGap": 0,
+        "number": "01",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "02",
+        "width": 245
+      },
+      {
+        "footerGap": 0,
+        "number": "03",
+        "width": 245
+      }
+    ],
+    "overflows": [],
+    "scrollWidth": 1425,
+    "sectionOrder": [
+      "industries",
+      "services",
+      "our-work",
+      "work",
+      "process",
+      "faq",
+      "contact"
+    ],
+    "width": 1425
+  }
+]

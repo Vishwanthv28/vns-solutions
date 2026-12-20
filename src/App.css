@@ -42,7 +42,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--paper);
-  scroll-padding-top: 90px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -70,10 +70,26 @@ button {
 }
 
 .page-width {
+  width: 100%;
   max-width: 1180px;
   margin: 0 auto;
   padding-left: 28px;
   padding-right: 28px;
+}
+
+.hero > *,
+.section-heading > *,
+.service-grid > *,
+.work-grid > *,
+.process-grid > *,
+.promise > *,
+.faq-layout > *,
+.contact-layout > *,
+.solve-grid > *,
+.industry-grid > *,
+.footer-grid > *,
+.founder-signature > * {
+  min-width: 0;
 }
 
 .nav-shell {
@@ -94,6 +110,7 @@ button {
 }
 
 .logo {
+  flex-shrink: 0;
   color: var(--black);
   font-weight: 800;
   font-size: 22px;
@@ -115,6 +132,7 @@ button {
 }
 
 .nav-links a {
+  white-space: nowrap;
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -127,6 +145,7 @@ button {
 }
 
 .nav-actions {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -196,7 +215,7 @@ button {
 }
 
 .button-small {
-  min-height: 39px;
+  min-height: 44px;
   padding: 0 14px;
   font-size: 12px;
   gap: 10px;
@@ -213,7 +232,7 @@ button {
 .hero {
   min-height: 630px;
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
   gap: 45px;
   padding-top: 84px;
@@ -449,13 +468,13 @@ h1 em {
 }
 
 .section {
-  padding-top: 118px;
-  padding-bottom: 118px;
+  padding-top: clamp(72px, 7.5vw, 104px);
+  padding-bottom: clamp(72px, 7.5vw, 104px);
 }
 
 .section-heading {
   display: grid;
-  grid-template-columns: 1fr 370px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 370px);
   align-items: end;
   gap: 40px;
   margin-bottom: 48px;
@@ -480,7 +499,7 @@ h2 {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
@@ -540,7 +559,7 @@ h2 {
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px
 }
 
@@ -632,7 +651,7 @@ h2 {
 
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   border-top: 1px solid var(--line)
 }
@@ -661,8 +680,8 @@ h2 {
 
 .promise {
   display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 100px;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 7vw, 88px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line)
 }
@@ -692,8 +711,8 @@ h2 {
 
 .faq-layout {
   display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 100px
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 7vw, 88px)
 }
 
 .faq-layout h2 {
@@ -723,6 +742,8 @@ h2 {
 }
 
 .faq-item button span {
+  flex: 0 0 auto;
+  line-height: 1.2;
   color: var(--violet);
   font-size: 22px;
   font-weight: 400
@@ -1254,7 +1275,7 @@ h2 em {
 
 .solve-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line)
 }
@@ -1455,7 +1476,7 @@ footer {
 
 .industry-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line)
 }
@@ -1491,7 +1512,7 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
   gap: 38px;
   padding-top: 65px;
   padding-bottom: 55px
@@ -1519,7 +1540,9 @@ footer {
 
 .footer-grid>div:not(:first-child) a {
   display: block;
-  width: max-content;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin: 0 0 9px;
   color: #b9b9c5;
   font-size: 13px
@@ -1558,13 +1581,19 @@ footer {
 
 @media (max-width:850px) {
   .industry-grid {
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 34px
   }
+}
+
+@media (max-width: 600px) {
+  .industry-grid { grid-template-columns: minmax(0, 1fr); }
+  .industry-card { min-height: 0; padding: 24px; }
+  .industry-card > span { margin-bottom: 28px; }
 }
 
 @media (max-width:480px) {
@@ -1590,7 +1619,7 @@ footer {
 
 /* Founder signature and restrained interface motion */
 html {
-  scroll-padding-top: 100px
+  scroll-padding-top: 96px
 }
 
 h1 {
@@ -1669,7 +1698,7 @@ button:focus-visible {
 
 .founder-signature {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 60px;
   align-items: center;
   padding-top: 80px;
